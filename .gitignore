@@ -1,4 +1,5 @@
 .DS_store
+.DS_Store
 node_modules
 dist
 coverage
@@ -26,6 +27,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 .browser-profiles/
+backend/.browser-profiles/
 backend/recordings/
 backend/.state/
 *.har

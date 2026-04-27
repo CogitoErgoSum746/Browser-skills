@@ -1,0 +1,25 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - backend/.env
+    environment:
+      APP_ENV: production
+      API_HOST: 0.0.0.0
+      API_PORT: 8000
+      ALLOWED_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+      RECORDINGS_DIR: /app/backend/recordings
+      SCRIPTS_DIR: /app/backend/scripts
+      FRONTEND_DIST_DIR: /app/frontend/dist
+      SERVE_LOCAL_FRONTEND: "true"
+      PLAYWRIGHT_HEADLESS: "true"
+      PLAYWRIGHT_LAUNCH_ARGS: --disable-dev-shm-usage
+    volumes:
+      - ./backend/recordings:/app/backend/recordings
+      - ./backend/scripts:/app/backend/scripts
+      - ./frontend/dist:/app/frontend/dist:ro
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
